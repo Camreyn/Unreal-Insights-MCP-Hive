@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP_Hive Trace Registry",
+  "type": "object",
+  "required": [
+    "version",
+    "generated_at_utc",
+    "traces"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "traces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/traceEntry"
+      }
+    }
+  },
+  "$defs": {
+    "traceEntry": {
+      "type": "object",
+      "required": [
+        "trace_id",
+        "trace_name",
+        "source_utrace_path",
+        "status",
+        "server_dir",
+        "metadata_path",
+        "index_path",
+        "created_at_utc"
+      ],
+      "properties": {
+        "trace_id": {
+          "type": "string"
+        },
+        "trace_name": {
+          "type": "string"
+        },
+        "source_utrace_path": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "discovered",
+            "processing",
+            "ready",
+            "error"
+          ]
+        },
+        "server_dir": {
+          "type": "string"
+        },
+        "metadata_path": {
+          "type": "string"
+        },
+        "index_path": {
+          "type": "string"
+        },
+        "readme_path": {
+          "type": "string"
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "extractor_version": {
+          "type": "string"
+        },
+        "created_at_utc": {
+          "type": "string"
+        },
+        "updated_at_utc": {
+          "type": "string"
+        },
+        "error_message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

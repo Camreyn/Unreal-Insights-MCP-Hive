@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Editors and OS files
+.idea/
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+Thumbs.db
+Desktop.ini
+
+# Logs and local diagnostics
+*.log
+
+# Generated runtime artifacts
+out/
+GeneratedTraceServers/*
+TraceRegistry/registry.json
+TraceIndexes/*.sqlite
+TraceIndexes/*.db
+IncomingInsightFiles/*
+ProcessedInsightFiles/*
+SampleInsightFiles/*.utrace
+
+# Keep pipeline directories in the repo
+!GeneratedTraceServers/.gitkeep
+!IncomingInsightFiles/.gitkeep
+!ProcessedInsightFiles/.gitkeep
+!SampleInsightFiles/.gitkeep
+
+# Unreal host build outputs
+Tools/MCPHiveTraceHost/Binaries/
+Tools/MCPHiveTraceHost/DerivedDataCache/
+Tools/MCPHiveTraceHost/Intermediate/
+Tools/MCPHiveTraceHost/Saved/
+Tools/UETraceExtractorHost/Binaries/
+Tools/UETraceExtractorHost/DerivedDataCache/
+Tools/UETraceExtractorHost/Intermediate/
+Tools/UETraceExtractorHost/Saved/
+
+# Unreal transient files
+*.opensdf
+*.sdf
+*.sln
+*.VC.db
+*.VC.opendb

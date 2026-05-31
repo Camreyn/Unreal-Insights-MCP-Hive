@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.7",
+  "Category": "DeveloperTools",
+  "Description": "Project-scoped host for the UETraceExtractor program target.",
+  "Modules": [
+    {
+      "Name": "UETraceExtractor",
+      "Type": "Program",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

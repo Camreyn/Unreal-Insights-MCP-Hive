@@ -1,0 +1,18 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.7",
+  "Category": "DeveloperTools",
+  "Description": "Host project for MCP_Hive Unreal trace extraction commandlets.",
+  "Modules": [
+    {
+      "Name": "MCPHiveTraceHost",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    },
+    {
+      "Name": "MCPHiveTraceHostEditor",
+      "Type": "Editor",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

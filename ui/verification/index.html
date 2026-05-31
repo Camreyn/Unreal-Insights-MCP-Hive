@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP_Hive Trace Verification</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">MCP_Hive Verification UI</p>
+        <h1>Trace Browsing That Humans Can Actually Verify</h1>
+        <p class="hero-copy">
+          Inspect generated trace servers, review slow frames, search timing evidence, and compare traces side by side.
+        </p>
+      </div>
+      <div class="hero-stat" id="hero-stat">
+        <span class="hero-stat-label">Registered traces</span>
+        <strong id="trace-count">0</strong>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel library-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Library</p>
+            <h2>Trace Library</h2>
+          </div>
+          <button id="refresh-button" class="ghost-button">Refresh</button>
+        </div>
+        <div id="trace-list" class="trace-list"></div>
+      </section>
+
+      <section class="panel workspace-panel">
+        <div class="toolbar">
+          <div class="toolbar-block">
+            <label for="trace-search-input">Search current trace</label>
+            <div class="toolbar-row">
+              <input id="trace-search-input" type="text" placeholder="WaitForTasks, GameThread, warning text">
+              <button id="trace-search-button">Search</button>
+            </div>
+          </div>
+          <div class="toolbar-block">
+            <label for="global-search-input">Search all traces</label>
+            <div class="toolbar-row">
+              <input id="global-search-input" type="text" placeholder="Search registry and indexed events">
+              <button id="global-search-button">Search All</button>
+            </div>
+          </div>
+          <div class="toolbar-block compare-block">
+            <label>Compare traces</label>
+            <div class="toolbar-row">
+              <select id="compare-left"></select>
+              <select id="compare-right"></select>
+              <button id="compare-button">Compare</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="status-banner" class="status-banner">Loading trace registry...</div>
+
+        <div class="workspace-grid">
+          <section class="subpanel">
+            <div class="subpanel-head">
+              <p class="panel-kicker">Overview</p>
+              <h3 id="overview-title">Select a trace</h3>
+            </div>
+            <div id="overview-cards" class="metric-grid"></div>
+          </section>
+
+          <section class="subpanel">
+            <div class="subpanel-head">
+              <p class="panel-kicker">Spike Analysis</p>
+              <h3>Slowest Frame Evidence</h3>
+            </div>
+            <div id="spike-analysis" class="stacked-content empty-state">Pick a trace to inspect its slowest frame.</div>
+          </section>
+
+          <section class="subpanel">
+            <div class="subpanel-head">
+              <p class="panel-kicker">Frames</p>
+              <h3>Slowest Frames</h3>
+            </div>
+            <div id="slow-frames" class="table-wrap empty-state">No frame data loaded yet.</div>
+          </section>
+
+          <section class="subpanel">
+            <div class="subpanel-head">
+              <p class="panel-kicker">Hotspots</p>
+              <h3>Top Timers</h3>
+            </div>
+            <div id="hotspots" class="table-wrap empty-state">No hotspots loaded yet.</div>
+          </section>
+
+          <section class="subpanel">
+            <div class="subpanel-head">
+              <p class="panel-kicker">Search Results</p>
+              <h3>Current Trace Search</h3>
+            </div>
+            <div id="trace-search-results" class="stacked-content empty-state">Search within the selected trace to see indexed matches.</div>
+          </section>
+
+          <section class="subpanel">
+            <div class="subpanel-head">
+              <p class="panel-kicker">Cross-Trace Search</p>
+              <h3>Search All Traces</h3>
+            </div>
+            <div id="global-search-results" class="stacked-content empty-state">Run a global search to compare matches across traces.</div>
+          </section>
+
+          <section class="subpanel full-width">
+            <div class="subpanel-head">
+              <p class="panel-kicker">Comparison</p>
+              <h3>Trace Comparison</h3>
+            </div>
+            <div id="compare-results" class="stacked-content empty-state">Choose two traces to compare durations, hotspots, and slow-frame event signatures.</div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
